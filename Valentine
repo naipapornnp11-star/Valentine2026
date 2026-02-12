@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<!-- confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #ffd6e7; /* ชมพูพาสเทล */
+    color: #cc0000; /* ตัวหนังสือแดง */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin:0;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    position: relative;
+    width: 300px;
+    height: 150px;
+}
+
+button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: #ff6699;
+    color: white;
+}
+
+#no {
+    position: absolute;
+    left: 180px;
+    top: 0px;
+    background-color: #eee;
+}
+
+.love-screen {
+    font-size: 52px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Kong, will you be my valentine? ❤️</h1>
+
+<div class="buttons">
+    <button id="yes" onclick="sayYes()">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 250;
+    const y = Math.random() * 120;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function fireConfetti(){
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}
+
+function sayYes(){
+    fireConfetti();
+
+    document.body.innerHTML = `
+        <div class="love-screen">I love you ❤️</div>
+        <iframe width="0" height="0"
+            src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID"
+            frameborder="0"
+            allow="autoplay">
+        </iframe>
+    `;
+}
+</script>
+
+</body>
+</html>
